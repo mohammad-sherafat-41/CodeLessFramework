@@ -1,0 +1,11 @@
+/build/
+/cmake-build-*/
+/out/
+/dist/
+/node_modules/
+/.idea/
+/.vscode/
+.DS_Store
+*.user
+*.suo
+*.log

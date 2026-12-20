@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codelessframework.dev/schemas/package.schema.json",
+  "title": "CodeLessFramework Marketplace Package",
+  "description": "Initial manifest contract shared by feature, workflow, UI, theme, integration and runtime packages.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["manifestVersion", "id", "name", "version", "type", "license"],
+  "properties": {
+    "manifestVersion": { "type": "integer", "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "version": { "type": "string", "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$" },
+    "type": {
+      "type": "string",
+      "enum": ["feature", "workflow", "ui-component", "theme", "integration", "runtime-extension", "template", "developer-tool"]
+    },
+    "description": { "type": "string", "maxLength": 2000 },
+    "publisher": { "type": "string", "minLength": 1 },
+    "license": { "type": "string", "minLength": 1 },
+    "compatibility": { "type": "object", "properties": { "framework": { "type": "string" } }, "additionalProperties": true },
+    "dependencies": { "type": "object", "additionalProperties": { "type": "string" } },
+    "permissions": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+    "entrypoints": { "type": "object", "additionalProperties": { "type": "string" } },
+    "integrity": { "type": "object", "properties": { "algorithm": { "type": "string" }, "digest": { "type": "string" } }, "additionalProperties": false }
+  }
+}

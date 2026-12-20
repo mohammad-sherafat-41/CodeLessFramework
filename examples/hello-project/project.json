@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "hello-project",
+  "name": "Hello CodeLess",
+  "description": "A minimal project for testing the initial project model.",
+  "features": [],
+  "workflows": [],
+  "ui": {
+    "pages": []
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codelessframework.dev/schemas/project.schema.json",
+  "title": "CodeLessFramework Project",
+  "description": "Initial Unified Application Model project contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "name"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "id": { "type": "string", "minLength": 1, "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "description": { "type": "string", "maxLength": 2000 },
+    "features": { "type": "array", "items": { "$ref": "#/$defs/reference" } },
+    "workflows": { "type": "array", "items": { "$ref": "#/$defs/reference" } },
+    "ui": {
+      "type": "object",
+      "properties": {
+        "pages": { "type": "array", "items": { "type": "object" } }
+      },
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "reference": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "version": { "type": "string" },
+        "config": { "type": "object" }
+      },
+      "additionalProperties": true
+    }
+  }
+}
