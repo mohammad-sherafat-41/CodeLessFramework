@@ -2,66 +2,46 @@
 
 **A graphical application maker built around features, workflows and visual interfaces.**
 
-CodeLessFramework aims to let product builders assemble applications by selecting capabilities, connecting workflows and composing user interfaces—without hand-writing application code for common use cases. Developers can extend the platform through SDKs and a package marketplace.
+CodeLessFramework aims to let product builders assemble applications by selecting capabilities,
+connecting workflows and composing user interfaces—without hand-writing application code for
+common use cases. Developers can extend it through SDKs and a governed package marketplace.
 
 ## Product pillars
+- Feature Designer: configure capabilities such as authentication, data, CRUD, messaging and integrations.
+- Workflow Designer: connect triggers, conditions, actions, data operations and approvals.
+- UI Designer: compose renderer-neutral pages and components for Web and Qt/QML.
+- Runtime & Build: validate, preview, execute and package applications.
+- Marketplace: discover, install, update and publish feature packs, workflows, UI components, themes, templates and integrations.
 
-- **Feature Designer:** add and configure application capabilities such as authentication, data, CRUD, messaging, reporting and integrations.
-- **Workflow Designer:** connect typed triggers, conditions, actions, data operations and service calls.
-- **UI Designer:** compose pages and components from a renderer-neutral UI model; target Web and Qt/QML.
-- **Runtime & Build:** validate, preview, execute and package applications.
-- **Marketplace:** discover, install, update and publish feature packs, workflow packs, UI components, themes, templates, integrations and runtime extensions.
+## Current implementation
+- C++20/CMake native CLI with version, help, new, validate and inspect commands.
+- Versioned project, feature, workflow, UI and package JSON Schema contracts.
+- React + TypeScript Studio shell with project navigation and searchable feature catalog.
+- Example package manifest, workflow graph and Inventory UAM project.
+- Cross-platform native CI and Studio production-build CI.
 
-## Current implementation status
-
-This repository is at the foundation stage. The first implementation slice establishes the native C++20 project, CLI, project format draft, example project and cross-platform CI. Designers, runtime execution and Marketplace capabilities are planned in the issue tracker and will be delivered incrementally.
+The Studio is currently a UI scaffold; feature selections are local component state. The CLI
+validator still performs basic structural checks rather than full JSON Schema validation.
+Workflow execution, persistent project editing, Web/QML rendering, package installation,
+signatures and sandbox enforcement are not yet implemented.
 
 ## Quick start
-
-Requirements: CMake 3.20+, a C++20 compiler and Git.
-
+Native CLI:
 ```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
 ctest --test-dir build --output-on-failure
-```
-
-The CLI executable is named `codeless` (Windows: `codeless.exe`).
-
-```bash
-./build/codeless version
-./build/codeless help
 ./build/codeless new ./my-app "My Application"
-./build/codeless validate ./my-app
-./build/codeless inspect ./my-app
 ```
 
-On multi-configuration generators, the executable may be under `build/Release/`.
+Studio:
+```bash
+cd studio
+npm install
+npm run dev
+```
 
-## Project layout
-
-- `core/` — native core and CLI
-- `schemas/` — versioned JSON contracts
-- `examples/` — reference application projects
-- `docs/` — architecture and contributor documentation
-- `.github/workflows/` — CI automation
-
-## Architecture principles
-
-1. A versioned, technology-neutral Unified Application Model (UAM) is the source of truth.
-2. Designer canvases are editing surfaces, not persisted domain formats.
-3. UI renderers and workflow runtimes consume explicit versioned contracts.
-4. Marketplace packages are untrusted inputs: validate metadata, resolve dependencies, verify integrity and enforce permissions.
-5. Keep the initial system modular; introduce distributed services only where isolation or scale requires them.
-
-## Marketplace package families
-
-Feature packs · Workflow packs · UI components · Themes/design systems · Integrations · Runtime extensions · Project templates · Developer tools.
-
-## Roadmap
-
-See [the implementation issues](https://github.com/mohammad-sherafat-41/CodeLessFramework/issues) and [the product roadmap](https://github.com/mohammad-sherafat-41/CodeLessFramework/issues/1).
+See architecture decisions in docs/adr and contract documentation in docs/architecture/contracts.md.
 
 ## License
-
-MIT. See [LICENSE](LICENSE).
+MIT. See LICENSE.
