@@ -1,0 +1,1 @@
+{"id":"authentication","package":"codeless.auth.basic","version":"0.1.0","enabled":true,"config":{"sessionTtlSeconds":3600,"allowRegistration":true},"dependsOn":[]}
